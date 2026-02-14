@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abu Hurerah | Web Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        dark: '#0a0a0a',
+                        light: '#ffffff',
+                        gray: {
+                            50: '#f9f9f9',
+                            100: '#f3f3f3',
+                            900: '#111111'
+                        }
+                    },
+                    animation: {
+                        'float': 'float 15s ease-in-out infinite',
+                        'float-delayed': 'float 20s ease-in-out infinite',
+                        'float-fast': 'float 12s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-20px) rotate(5deg)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for webkit */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ffffff;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #000000;
+        }
+
+        /* Utilities */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Image hover effect for cards */
+        .project-card:hover .project-img {
+            transform: scale(1.05);
+        }
+        
+        .hero-text-stroke {
+            -webkit-text-stroke: 1px black;
+            color: transparent;
+            transition: all 0.5s ease;
+        }
+        .hero-text-stroke:hover {
+            color: black;
+        }
+
+        /* Geometric background shapes */
+        .shape {
+            position: absolute;
+            border: 1px solid rgba(0,0,0,0.05);
+            z-index: -1;
+            pointer-events: none;
+        }
+        .shape-filled {
+            background: rgba(0,0,0,0.02);
+            border: none;
+        }
+    </style>
+</head>
+<body class="font-sans bg-light text-dark overflow-x-hidden selection:bg-black selection:text-white">
+
+    <!-- Floating Background Shapes -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="shape w-64 h-64 top-20 left-10 animate-float rounded-full"></div>
+        <div class="shape shape-filled w-96 h-96 bottom-10 right-10 animate-float-delayed rounded-full"></div>
+        <div class="shape w-48 h-48 top-1/2 left-1/4 animate-float-fast rotate-45"></div>
+        <div class="shape shape-filled w-32 h-32 top-1/4 right-1/4 animate-float rounded-lg"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 text-dark top-0 left-0 px-6 py-6 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#" class="text-2xl font-black tracking-tighter hover:opacity-70 transition-opacity">AH.</a>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-12 text-sm font-semibold tracking-widest uppercase">
+                <a href="#home" class="hover:text-gray-600 transition-colors">Home</a>
+                <a href="#about" class="hover:text-gray-600 transition-colors">About</a>
+                <a href="#work" class="hover:text-gray-600 transition-colors">Work</a>
+                <a href="#contact" class="hover:text-gray-600 transition-colors">Contact</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="menu-btn" class="md:hidden text-2xl focus:outline-none">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-black text-white z-40 transform translate-x-full transition-transform duration-500 flex flex-col justify-center items-center space-y-8 text-2xl font-bold">
+        <button id="close-menu" class="absolute top-6 right-6 text-2xl"><i class="fas fa-times"></i></button>
+        <a href="#home" class="mobile-link hover:text-gray-400">Home</a>
+        <a href="#about" class="mobile-link hover:text-gray-400">About</a>
+        <a href="#work" class="mobile-link hover:text-gray-400">Work</a>
+        <a href="#contact" class="mobile-link hover:text-gray-400">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <header id="home" class="relative min-h-screen flex items-center justify-center pt-20 px-6">
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            
+            <!-- Text Content -->
+            <div class="order-2 md:order-1 flex flex-col items-start space-y-6 z-10 reveal">
+                <h2 class="text-sm md:text-base font-bold tracking-[0.2em] uppercase text-gray-500">Engineering Digital Experinces</h2>
+                <h1 class="text-6xl md:text-8xl font-black leading-none tracking-tighter">
+                    WEB<br>
+                    <span class="hero-text-stroke">DEVELOPER</span>
+                </h1>
+                
+                <div class="space-y-1">
+                    <p class="text-2xl font-serif italic">Abu Hurerah</p>
+                    <p class="text-gray-600 font-medium">Website Developer & CS Student</p>
+                </div>
+
+                <div class="pt-6 flex flex-wrap gap-4">
+                    <a href="#contact" class="px-8 py-4 bg-black text-white font-bold tracking-wider hover:bg-gray-800 transition-colors border border-black">
+                        LET'S TALK
+                    </a>
+                    <a href="#work" class="px-8 py-4 bg-transparent text-black font-bold tracking-wider hover:bg-black hover:text-white transition-all border border-black">
+                        NEED WEBSITE?
+                    </a>
+                </div>
+            </div>
+
+            <!-- Image -->
+            <div class="order-1 md:order-2 flex justify-center md:justify-end z-10 reveal delay-200">
+                <div class="relative w-64 h-80 md:w-96 md:h-[500px] bg-gray-200 overflow-hidden shadow-2xl grayscale transition-all duration-500 hover:grayscale-0">
+                    <!-- Placeholder Portrait -->
+                    <img src="images/449641499_499325932662280_4977036889211298969_n (2).jpg" 
+                         alt="Abu Hurerah Portrait" 
+                         class="w-full h-full object-cover">
+                    <!-- Decorative border frame -->
+                    <div class="absolute inset-4 border border-white/50 pointer-events-none"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-arrow-down text-xl"></i>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 bg-black text-white relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <h2 class="text-5xl md:text-7xl font-bold tracking-tighter mb-8 leading-none">Who<br>I Am.</h2>
+                    <div class="h-1 w-20 bg-white mb-8"></div>
+                </div>
+                <div class="space-y-6 text-lg text-gray-300 font-light leading-relaxed reveal delay-200">
+                    <p>
+                        I am <span class="text-white font-semibold">Abu Hurerah</span>, a passionate Computer Science student and Frontend Developer. I bridge the gap between design and technology, crafting minimal, high-performance websites.
+                    </p>
+                    <p>
+                        With a keen eye for aesthetics and a logic-driven mind, I build digital experiences that are not just functional, but memorable.
+                    </p>
+                    
+                    <div class="pt-8">
+                        <h3 class="text-sm font-bold uppercase tracking-widest text-gray-500 mb-4">Tech Stack</h3>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="px-4 py-2 border border-white/20 hover:border-white transition-colors cursor-default">HTML5</span>
+                            <span class="px-4 py-2 border border-white/20 hover:border-white transition-colors cursor-default">CSS3</span>
+                            <span class="px-4 py-2 border border-white/20 hover:border-white transition-colors cursor-default">Tailwind</span>
+                            <span class="px-4 py-2 border border-white/20 hover:border-white transition-colors cursor-default">JavaScript</span>
+                            <span class="px-4 py-2 border border-white/20 hover:border-white transition-colors cursor-default">PHP</span>
+                            <span class="px-4 py-2 border border-white/20 hover:border-white transition-colors cursor-default">WordPress</span>
+                            <span class="px-4 py-2 border border-white/20 hover:border-white transition-colors cursor-default">MySQL</span>
+                            <span class="px-4 py-2 border border-white/20 hover:border-white transition-colors cursor-default">Laravel</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Decorative bg text -->
+        <div class="absolute -bottom-20 -right-20 text-[200px] font-black text-white opacity-[0.03] select-none pointer-events-none">
+            ABU
+        </div>
+    </section>
+
+    <!-- Work Section -->
+    <section id="work" class="py-32 px-6 bg-light">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-20 reveal">
+                <div>
+                    <h2 class="text-5xl md:text-6xl font-black tracking-tighter mb-2">Selected Work</h2>
+                    <p class="text-gray-500 font-serif italic">Recent projects & experiments</p>
+                </div>
+                <a href="#contact" class="hidden md:inline-block border-b border-black pb-1 hover:pb-2 transition-all">View All Projects</a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Project 1 -->
+                <div class="project-card group cursor-pointer reveal delay-100">
+                    <div class="relative overflow-hidden aspect-[4/5] bg-gray-100 mb-6">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors z-10 duration-500"></div>
+                        <img src="https://images.unsplash.com/photo-1497935586351-b67a49e012bf?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="BrewCycle" class="project-img w-full h-full object-cover transition-transform duration-700">
+                        <div class="absolute top-4 right-4 bg-white px-3 py-1 text-xs font-bold uppercase tracking-widest z-20">E-Commerce</div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-1 group-hover:underline decoration-2 underline-offset-4">BrewCycle</h3>
+                    <p class="text-gray-500 text-sm">Coffee Subscription Platform</p>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-card group cursor-pointer reveal delay-200 md:mt-16">
+                    <div class="relative overflow-hidden aspect-[4/3] bg-gray-100 mb-6 justify-center flex items-center">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors z-10 duration-500"></div>
+                        <img src="images/advocatehub.jpg" alt="AdvocateHub" class="project-img w-full h-50 object-cover transition-transform duration-700">
+                        <div class="absolute top-4 right-4 bg-white px-3 py-1 text-xs font-bold uppercase tracking-widest z-20">Corporate</div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-1 group-hover:underline decoration-2 underline-offset-4">AdvocateHub</h3>
+                    <p class="text-gray-500 text-sm">Legal Firm Website</p>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="project-card group cursor-pointer reveal delay-300 md:mt-32">
+                    <div class="relative overflow-hidden aspect-[4/5] bg-gray-100 mb-6">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors z-10 duration-500"></div>
+                        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Dentist Website" class="project-img w-full h-full object-cover transition-transform duration-700">
+                        <div class="absolute top-4 right-4 bg-white px-3 py-1 text-xs font-bold uppercase tracking-widest z-20">Healthcare</div>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-1 group-hover:underline decoration-2 underline-offset-4">BrightSmile</h3>
+                    <p class="text-gray-500 text-sm">Dental Clinic Portal</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-24 px-6 bg-gray-50 border-t border-gray-200">
+        <div class="max-w-4xl mx-auto text-center reveal">
+            <p class="text-sm font-bold tracking-widest uppercase mb-4 text-gray-500">Get in touch</p>
+            <h2 class="text-5xl md:text-7xl font-black tracking-tighter mb-12">Let's work together.</h2>
+            
+            <form class="max-w-md mx-auto space-y-6 text-left" onsubmit="event.preventDefault(); alert('Message sent successfully!');">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-2" for="name">Name</label>
+                    <input type="text" id="name" class="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-black transition-colors" placeholder="Enter your name">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-2" for="email">Email</label>
+                    <input type="email" id="email" class="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-black transition-colors" placeholder="Enter your email">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider mb-2" for="message">Message</label>
+                    <textarea id="message" rows="4" class="w-full bg-transparent border-b border-gray-300 py-3 focus:outline-none focus:border-black transition-colors" placeholder="Tell me about your project"></textarea>
+                </div>
+                <button type="submit" class="w-full py-4 bg-black text-white font-bold tracking-widest uppercase hover:bg-gray-800 transition-colors mt-8">
+                    Send Message
+                </button>
+            </form>
+
+            <div class="mt-16">
+                <p class="mb-6 text-gray-500">Or chat directly</p>
+                <a href="https://wa.me/923196573418" target="_blank" class="inline-flex items-center gap-3 px-8 py-4 border border-black text-black font-bold tracking-wider hover:bg-black hover:text-white transition-all group">
+                    <i class="fab fa-whatsapp text-xl group-hover:text-green-400 transition-colors"></i>
+                    <span>WHATSAPP ME</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-2xl font-black tracking-tighter">AH.</div>
+            <div class="text-xs text-gray-500 tracking-widest uppercase">
+                &copy; 2026 Abu Hurerah. All Rights Reserved.
+            </div>
+            <div class="flex gap-6">
+                <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-github text-xl"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-linkedin text-xl"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white transition-colors"><i class="fab fa-instagram text-xl"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const closeMenuBtn = document.getElementById('close-menu');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            const isClosed = mobileMenu.classList.contains('translate-x-full');
+            if (isClosed) {
+                mobileMenu.classList.remove('translate-x-full');
+                document.body.style.overflow = 'hidden';
+            } else {
+                mobileMenu.classList.add('translate-x-full');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        menuBtn.addEventListener('click', toggleMenu);
+        closeMenuBtn.addEventListener('click', toggleMenu);
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        // Intersection Observer for Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Navbar Color Change on Scroll
+        const nav = document.getElementById('navbar');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'py-4');
+                nav.classList.remove('py-6', 'bg-transparent');
+            } else {
+                nav.classList.add('bg-transparent', 'py-6');
+                nav.classList.remove('bg-white/90', 'backdrop-blur-md', 'shadow-sm', 'py-4');
+            }
+        });
+    </script>
+</body>
+</html>
